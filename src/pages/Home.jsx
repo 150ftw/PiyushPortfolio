@@ -219,11 +219,11 @@ const Home = ({ isMobile }) => {
 
           <motion.div className="hero-stats" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
             <motion.div className="stat-item" variants={fadeInUp} whileHover={{ y: -5 }}>
-              <span className="stat-value"><CountUp to={500} suffix="+" /></span>
-              <span className="stat-label">Project<br />Completions</span>
+              <span className="stat-value"><CountUp to={10} /></span>
+              <span className="stat-label">Selected<br />Projects</span>
             </motion.div>
             <motion.div className="stat-item" variants={fadeInUp} whileHover={{ y: -5 }}>
-              <span className="stat-value"><CountUp to={10} suffix="M+" /></span>
+              <span className="stat-value"><CountUp to={104} suffix="K+" /></span>
               <span className="stat-label">Views<br />Generated</span>
             </motion.div>
             <motion.div className="stat-item" variants={fadeInUp} whileHover={{ y: -5 }}>

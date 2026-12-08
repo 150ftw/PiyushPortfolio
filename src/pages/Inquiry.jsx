@@ -12,6 +12,8 @@ const steps = [
 const Inquiry = () => {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [formData, setFormData] = useState({
     fullName: '', email: '', phone: '', company: '',
     videoType: '', projectBrief: '',
@@ -38,14 +40,76 @@ const Inquiry = () => {
     });
   };
 
-  const nextStep = () => currentStep < 4 ? setCurrentStep(prev => prev + 1) : handleSubmit();
-  const prevStep = () => setCurrentStep(prev => prev - 1);
+  const nextStep = () => {
+    setSubmitError('');
+    if (currentStep === 1 && (!formData.fullName.trim() || !formData.email.trim())) {
+      setSubmitError('Please enter your name and email address before continuing.');
+      return;
+    }
+    if (currentStep < 4) {
+      setCurrentStep(prev => prev + 1);
+    } else {
+      handleSubmit();
+    }
+  };
+  const prevStep = () => {
+    setSubmitError('');
+    setCurrentStep(prev => prev - 1);
+  };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     if (e) e.preventDefault();
-    console.log('Final Form Data:', formData);
-    // Simulate submission
-    navigate('/thank-you');
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    const payload = {
+      _subject: `New Portfolio Inquiry from ${formData.fullName || 'Client'}`,
+      _replyto: formData.email,
+      _template: 'table',
+      'Full Name': formData.fullName,
+      'Client Email': formData.email,
+      'Phone / WhatsApp': formData.phone || 'Not provided',
+      'Channel / Brand': formData.company || 'Not provided',
+      'Video Type': formData.videoType || estFormat,
+      'Estimated Turnaround': turnaroundLabel,
+      'Selected Add-ons': estAddons.length ? estAddons.join(', ') : 'None',
+      'Project Brief': formData.projectBrief || 'Not provided',
+      'Goals': formData.goal.length ? formData.goal.join(', ') : 'Not specified',
+      'Target Audience': formData.targetAudience || 'Not specified',
+      'Editing Style': formData.style || 'Not specified',
+      'References': formData.references || 'None',
+      'Number of Videos': formData.numVideos || 'Not specified',
+      'Duration': formData.duration || 'Not specified',
+      'Raw Footage Ready': formData.rawFootage,
+      'Budget Range': formData.budget || 'Not specified',
+      'Deadline': formData.deadline || 'Not specified',
+      'Urgent Rush': formData.isUrgent,
+      'Collaboration Type': formData.longTerm,
+      'Project Assets Link': formData.fileLink || 'None',
+    };
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/piyushrawat813@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to send inquiry.');
+      }
+
+      navigate('/thank-you');
+    } catch (err) {
+      setSubmitError('Could not send automatically right now. Please email piyushrawat813@gmail.com directly.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const progress = (currentStep / steps.length) * 100;
@@ -345,18 +409,28 @@ const Inquiry = () => {
               )}
             </AnimatePresence>
 
+            {submitError && (
+              <div style={{ marginTop: '20px', padding: '14px 18px', borderRadius: '12px', background: 'rgba(239, 68, 68, 0.14)', border: '1px solid rgba(239, 68, 68, 0.4)', color: '#fca5a5', fontSize: '0.9rem' }}>
+                {submitError}{' '}
+                <a href="mailto:piyushrawat813@gmail.com" style={{ color: '#fff', textDecoration: 'underline' }}>
+                  piyushrawat813@gmail.com
+                </a>
+              </div>
+            )}
+
             {/* Navigation Buttons */}
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '50px', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '30px' }}>
               {currentStep > 1 && (
-                <button type="button" onClick={prevStep} style={{ background: 'transparent', color: 'white', border: '1px solid rgba(255,255,255,0.2)', padding: '15px 30px', borderRadius: '50px', cursor: 'pointer', fontFamily: 'Outfit' }}>
+                <button type="button" onClick={prevStep} disabled={isSubmitting} style={{ background: 'transparent', color: 'white', border: '1px solid rgba(255,255,255,0.2)', padding: '15px 30px', borderRadius: '50px', cursor: 'pointer', fontFamily: 'Outfit' }}>
                   Back
                 </button>
               )}
               <div style={{ marginLeft: 'auto' }}>
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(133, 77, 255, 0.3)' }}
-                  whileTap={{ scale: 0.95 }}
+                  disabled={isSubmitting}
+                  whileHover={{ scale: isSubmitting ? 1 : 1.05, boxShadow: '0 0 20px rgba(133, 77, 255, 0.3)' }}
+                  whileTap={{ scale: isSubmitting ? 1 : 0.95 }}
                   onClick={nextStep}
                   style={{
                     background: 'var(--accent-purple)',
@@ -367,10 +441,11 @@ const Inquiry = () => {
                     fontSize: '1rem',
                     fontWeight: 700,
                     fontFamily: 'Outfit',
-                    cursor: 'pointer'
+                    cursor: isSubmitting ? 'wait' : 'pointer',
+                    opacity: isSubmitting ? 0.7 : 1,
                   }}
                 >
-                  {currentStep === 4 ? 'Submit Project Inquiry' : 'Continue'}
+                  {isSubmitting ? 'Sending Inquiry...' : currentStep === 4 ? 'Submit Project Inquiry' : 'Continue'}
                 </motion.button>
                 {currentStep === 4 && (
                   <p style={{ textAlign: 'right', fontSize: '0.7rem', opacity: 0.4, marginTop: '10px' }}>I typically respond within 24-72 hours.</p>

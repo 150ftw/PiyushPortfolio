@@ -19,8 +19,8 @@ const contactMethods = [
     {
         icon: <Mail className="w-8 h-8" />,
         label: 'Email',
-        value: 'hello@piyushrawat.com',
-        link: 'mailto:hello@piyushrawat.com',
+        value: 'piyushrawat813@gmail.com',
+        link: 'mailto:piyushrawat813@gmail.com',
         color: 'rgba(133, 77, 255, 0.2)'
     },
     {

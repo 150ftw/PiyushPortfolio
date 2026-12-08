@@ -8,6 +8,7 @@ const projects = [
     {
         title: "ShowReel '24",
         tags: ["Showreel", "Official"],
+        badge: "Official Reel",
         youtubeId: "jKkn2DHdnyE",
         img: "https://img.youtube.com/vi/jKkn2DHdnyE/hqdefault.jpg",
         details: "Official 2024 highlight reel. New Showreel 2026 is arriving soon."
@@ -15,6 +16,7 @@ const projects = [
     {
         title: "Hershey's Campaign",
         tags: ["Commercial", "Brand Film"],
+        badge: "103K+ Views",
         youtubeId: "BewA-dlkDYI",
         img: "https://img.youtube.com/vi/BewA-dlkDYI/hqdefault.jpg",
         details: "A high-end cinematic commercial focused on color grading and rhythmic pacing to drive brand identity."
@@ -131,6 +133,29 @@ const ProjectCard = ({ proj, index, onSelect }) => {
                     onMouseOver={(e) => e.target.style.transform = 'scale(1.05)'}
                     onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
                 />
+                {proj.badge && (
+                    <span
+                        style={{
+                            position: 'absolute',
+                            top: '14px',
+                            right: '14px',
+                            padding: '6px 12px',
+                            borderRadius: '999px',
+                            background: 'rgba(168, 85, 247, 0.88)',
+                            backdropFilter: 'blur(8px)',
+                            color: '#fff',
+                            fontFamily: 'Outfit, sans-serif',
+                            fontSize: '0.74rem',
+                            fontWeight: 700,
+                            letterSpacing: '0.06em',
+                            textTransform: 'uppercase',
+                            boxShadow: '0 0 18px rgba(168, 85, 247, 0.5)',
+                            zIndex: 2,
+                        }}
+                    >
+                        {proj.badge}
+                    </span>
+                )}
                 <div
                     style={{
                         position: 'absolute',

@@ -51,7 +51,7 @@ const BookingCTA = () => {
                             </motion.button>
                         </Link>
                         
-                        <a href="mailto:hello@piyushrawat.com" style={{ textDecoration: 'none' }}>
+                        <Link to="/contact" style={{ textDecoration: 'none' }}>
                             <motion.button
                                 whileHover={{ scale: 1.05, background: 'rgba(255,255,255,0.1)' }}
                                 whileTap={{ scale: 0.95 }}
@@ -71,7 +71,7 @@ const BookingCTA = () => {
                             >
                                 Custom Inquiry
                             </motion.button>
-                        </a>
+                        </Link>
                     </div>
                 </motion.div>
             </div>

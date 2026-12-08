@@ -72,7 +72,7 @@ const About = () => {
                                 <span className="text-accent">Philosophy</span>
                             </h2>
                             <p style={{ opacity: 0.7, lineHeight: '1.8', marginBottom: '20px' }}>
-                                Most editors focus strictly on "cutting." I focus on **pacing, psychological hooks, and visual storytelling**. In today's landscape, every frame matters. If you lose the viewer in the first 3 seconds, you lose the project.
+                                Most editors focus strictly on "cutting." I focus on <strong style={{ color: '#fff' }}>pacing, psychological hooks, and visual storytelling</strong>. In today's landscape, every frame matters. If you lose the viewer in the first 3 seconds, you lose the project.
                             </p>
                             <p style={{ opacity: 0.7, lineHeight: '1.8' }}>
                                 I combine cinematic aesthetics with data-driven editing styles used by the world's top creators to ensure your content isn't just "watched" — it's experienced.

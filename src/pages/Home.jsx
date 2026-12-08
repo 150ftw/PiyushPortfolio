@@ -7,6 +7,7 @@ import BeforeAfterSlider from '../components/BeforeAfterSlider';
 import AudioSpectrum from '../components/AudioSpectrum';
 import EditingProcessStepper from '../components/EditingProcessStepper';
 import RetentionGraph from '../components/RetentionGraph';
+import TiltCard from '../components/TiltCard';
 import { playClick, playHover } from '../utils/sfx';
 
 const Beams = lazy(() => import('../components/Beams'));
@@ -106,8 +107,8 @@ const Home = ({ isMobile }) => {
   ];
 
   const projects = [
-    { title: "ShowReel '24",       tags: ['Showreel', 'Official'],    youtubeId: 'jKkn2DHdnyE', img: 'https://img.youtube.com/vi/jKkn2DHdnyE/hqdefault.jpg', offset: '-6vh', rot: -2.5 },
-    { title: "Hershey's Campaign", tags: ['Commercial', 'Brand Film'],youtubeId: 'BewA-dlkDYI', img: 'https://img.youtube.com/vi/BewA-dlkDYI/hqdefault.jpg', offset: '5vh',  rot: 2 },
+    { title: "ShowReel '24",       tags: ['Showreel', 'Official'],    badge: 'Official Reel', youtubeId: 'jKkn2DHdnyE', img: 'https://img.youtube.com/vi/jKkn2DHdnyE/hqdefault.jpg', offset: '-6vh', rot: -2.5 },
+    { title: "Hershey's Campaign", tags: ['Commercial', 'Brand Film'],badge: '103K+ Views',   youtubeId: 'BewA-dlkDYI', img: 'https://img.youtube.com/vi/BewA-dlkDYI/hqdefault.jpg', offset: '5vh',  rot: 2 },
     { title: 'Interview Edit',     tags: ['Interviews', 'Storytelling'], youtubeId: 'Le3r5oH5Iqo', img: 'https://img.youtube.com/vi/Le3r5oH5Iqo/hqdefault.jpg', offset: '-4vh', rot: -1.5 },
     { title: 'Podcast Interview',  tags: ['Interviews', 'Podcast'],   youtubeId: 'SGs7MRImLdI', img: 'https://img.youtube.com/vi/SGs7MRImLdI/hqdefault.jpg', offset: '6vh',  rot: 2.5 },
     { title: 'Valorant Montage #1',tags: ['Gaming', 'Cinematic'],     youtubeId: 'NIKBZrG8YD0', img: 'https://img.youtube.com/vi/NIKBZrG8YD0/hqdefault.jpg', offset: '-5vh', rot: -2 },
@@ -119,7 +120,7 @@ const Home = ({ isMobile }) => {
   ];
 
   // Marquee items duplicated for seamless loop
-  const marqueeItems = ["Brands & Creators", "✦", "Hershey's", "✦", "Tech Burner", "✦", "Netflix India", "✦", "Red Bull Gaming", "✦", "Unacademy", "✦"];
+  const marqueeItems = ["Hershey's", "✦", "Premiere Pro", "✦", "After Effects", "✦", "DaVinci Resolve", "✦", "Commercials", "✦", "Valorant Montages", "✦", "Interviews", "✦", "Sound Design", "✦"];
   const duplicatedItems = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems];
 
   return (
@@ -398,6 +399,28 @@ const Home = ({ isMobile }) => {
                 >
                   <div className="project-img-wrapper" style={{ height: '78%', borderRadius: '16px', overflow: 'hidden', position: 'relative' }}>
                     <img src={proj.img} alt={proj.title} style={{ height: '100%', width: '100%', objectFit: 'cover' }} />
+                    {proj.badge && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: '12px',
+                          right: '12px',
+                          padding: '5px 11px',
+                          borderRadius: '999px',
+                          background: 'rgba(168, 85, 247, 0.88)',
+                          backdropFilter: 'blur(8px)',
+                          color: '#fff',
+                          fontFamily: 'Outfit, sans-serif',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          letterSpacing: '0.06em',
+                          textTransform: 'uppercase',
+                          boxShadow: '0 0 16px rgba(168, 85, 247, 0.5)',
+                        }}
+                      >
+                        {proj.badge}
+                      </span>
+                    )}
                     <div className="play-hint" />
                   </div>
                   <div className="project-info" style={{ marginTop: '14px', padding: '0 6px' }}>
@@ -414,7 +437,7 @@ const Home = ({ isMobile }) => {
       {/* ── Expertise ── */}
       <section ref={expertiseSectionRef} className="expertise-section section-padding" id="expertise">
         <div className="container">
-          <div style={{ marginBottom: '80px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '30px' }}>
+          <div style={{ marginBottom: '44px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '30px' }}>
             <h2 className="section-title" style={{ fontSize: 'clamp(3rem, 8vw, 6rem)', lineHeight: 1 }}>
               <MaskText>Core</MaskText><br />
               <MaskText className="text-accent">Expertise</MaskText>
@@ -424,16 +447,64 @@ const Home = ({ isMobile }) => {
             </p>
           </div>
 
+          {/* Tool Stack Strip */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '48px', alignItems: 'center' }}>
+            <span style={{ fontFamily: 'monospace', fontSize: '0.75rem', opacity: 0.5, letterSpacing: '0.1em', marginRight: '8px' }}>
+              PIPELINE:
+            </span>
+            {[
+              { code: 'Pr', name: 'Premiere Pro', color: '#9999ff' },
+              { code: 'Ae', name: 'After Effects', color: '#a855f7' },
+              { code: 'Dr', name: 'DaVinci Resolve', color: '#ec4899' },
+              { code: 'Au', name: 'Adobe Audition', color: '#10b981' },
+              { code: 'Ps', name: 'Photoshop', color: '#38bdf8' },
+            ].map((tool) => (
+              <div
+                key={tool.code}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '8px 14px',
+                  borderRadius: '999px',
+                  background: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  fontSize: '0.84rem',
+                  fontFamily: 'Outfit, sans-serif',
+                  fontWeight: 600,
+                }}
+              >
+                <span
+                  style={{
+                    width: '22px',
+                    height: '22px',
+                    borderRadius: '6px',
+                    background: `${tool.color}22`,
+                    border: `1px solid ${tool.color}88`,
+                    color: tool.color,
+                    fontSize: '0.7rem',
+                    fontWeight: 800,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {tool.code}
+                </span>
+                {tool.name}
+              </div>
+            ))}
+          </div>
+
           <div className="expertise-grid">
             {expertiseItems.map((item, i) => (
-              <motion.div
+              <TiltCard
                 key={i}
                 className="senior-glass expertise-card"
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-100px" }}
                 variants={fadeInUp}
-                whileHover={{ y: -10 }}
                 style={{
                   padding: '50px',
                   borderRadius: '32px',
@@ -476,7 +547,7 @@ const Home = ({ isMobile }) => {
                     ))}
                   </ul>
                 </div>
-              </motion.div>
+              </TiltCard>
             ))}
           </div>
         </div>

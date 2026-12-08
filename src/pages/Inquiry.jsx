@@ -50,9 +50,139 @@ const Inquiry = () => {
 
   const progress = (currentStep / steps.length) * 100;
 
+  // Interactive Turnaround & Scope Estimator state
+  const [estFormat, setEstFormat] = useState('YouTube Long-Form');
+  const [estRush, setEstRush] = useState(false);
+  const [estAddons, setEstAddons] = useState(['Color Grading']);
+
+  const formatMeta = {
+    'Shorts / Reels': { days: 1, scope: 'Hook-first pacing, captions & sound design' },
+    'YouTube Long-Form': { days: 3, scope: 'Story arc, B-roll, pattern interrupts & mix' },
+    'Commercial / Brand Film': { days: 4, scope: 'Cinematic grade, Foley & brand polish' },
+    'Gaming Montage': { days: 3, scope: 'Beat sync, speed ramps, 3D cam & VFX' },
+  };
+
+  const baseDays = formatMeta[estFormat]?.days || 3;
+  const addonDays = estAddons.includes('Motion Graphics / VFX') ? 1 : 0;
+  const totalDays = Math.max(1, estRush ? Math.ceil((baseDays + addonDays) / 2) : baseDays + addonDays);
+  const turnaroundLabel = estRush ? `${totalDays * 24}h Rush` : `${totalDays}–${totalDays + 1} Days`;
+
+  const toggleEstAddon = (addon) => {
+    setEstAddons((prev) =>
+      prev.includes(addon) ? prev.filter((a) => a !== addon) : [...prev, addon]
+    );
+  };
+
   return (
     <div className="inquiry-page" style={{ minHeight: '100vh', background: '#000', paddingTop: '150px', paddingBottom: '100px' }}>
       <div className="container" style={{ maxWidth: '800px' }}>
+
+        {/* Interactive Turnaround & Scope Estimator */}
+        <motion.div
+          className="senior-glass"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          style={{
+            padding: '28px 32px',
+            borderRadius: '24px',
+            marginBottom: '36px',
+            border: '1px solid rgba(168, 85, 247, 0.25)',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '18px' }}>
+            <div>
+              <span style={{ fontFamily: 'monospace', fontSize: '0.74rem', color: '#a855f7', letterSpacing: '0.1em' }}>
+                QUICK ESTIMATOR
+              </span>
+              <h3 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.3rem', fontWeight: 800, margin: '4px 0 0' }}>
+                Turnaround &amp; Scope Planner
+              </h3>
+            </div>
+            <div style={{ textAlign: 'right' }}>
+              <span style={{ fontSize: '0.75rem', opacity: 0.55, display: 'block' }}>EST. TURNAROUND</span>
+              <span style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.3rem', fontWeight: 800, color: '#e9d5ff' }}>
+                {turnaroundLabel}
+              </span>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
+            {Object.keys(formatMeta).map((fmt) => {
+              const active = estFormat === fmt;
+              return (
+                <button
+                  key={fmt}
+                  type="button"
+                  onClick={() => {
+                    setEstFormat(fmt);
+                    setFormData((p) => ({ ...p, videoType: fmt }));
+                  }}
+                  style={{
+                    padding: '7px 14px',
+                    borderRadius: '999px',
+                    border: active ? '1px solid #a855f7' : '1px solid rgba(255,255,255,0.14)',
+                    background: active ? 'rgba(168, 85, 247, 0.22)' : 'transparent',
+                    color: active ? '#fff' : 'rgba(255,255,255,0.68)',
+                    fontSize: '0.82rem',
+                    fontFamily: 'Outfit, sans-serif',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {fmt}
+                </button>
+              );
+            })}
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              {['Color Grading', 'Motion Graphics / VFX'].map((addon) => {
+                const active = estAddons.includes(addon);
+                return (
+                  <button
+                    key={addon}
+                    type="button"
+                    onClick={() => toggleEstAddon(addon)}
+                    style={{
+                      padding: '6px 12px',
+                      borderRadius: '999px',
+                      border: active ? '1px solid rgba(168, 85, 247, 0.6)' : '1px solid rgba(255,255,255,0.1)',
+                      background: active ? 'rgba(168, 85, 247, 0.14)' : 'rgba(255,255,255,0.02)',
+                      color: active ? '#e9d5ff' : 'rgba(255,255,255,0.55)',
+                      fontSize: '0.78rem',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    + {addon}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !estRush;
+                  setEstRush(next);
+                  setFormData((p) => ({ ...p, isUrgent: next ? 'Yes' : 'No' }));
+                }}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: '999px',
+                  border: estRush ? '1px solid #22c55e' : '1px solid rgba(255,255,255,0.1)',
+                  background: estRush ? 'rgba(34, 197, 94, 0.16)' : 'rgba(255,255,255,0.02)',
+                  color: estRush ? '#86efac' : 'rgba(255,255,255,0.55)',
+                  fontSize: '0.78rem',
+                  cursor: 'pointer',
+                }}
+              >
+                ⚡ 24–48h Rush Delivery
+              </button>
+            </div>
+            <span style={{ fontSize: '0.8rem', opacity: 0.6 }}>
+              {formatMeta[estFormat].scope}
+            </span>
+          </div>
+        </motion.div>
         
         {/* Progress Section */}
         <div style={{ marginBottom: '40px' }}>

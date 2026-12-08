@@ -41,7 +41,7 @@ const contactMethods = [
 
 const socialLinks = [
     { icon: <Instagram />, label: 'Instagram', link: 'https://www.instagram.com/ig_rouf' },
-    { icon: <X />, label: 'X', link: 'https://www.youtube.com/channel/UCE-NP3ZWAo2O1NyDoL039rA' }
+    { icon: <X />, label: 'YouTube', link: 'https://www.youtube.com/channel/UCE-NP3ZWAo2O1NyDoL039rA' }
 ];
 
 const Contact = () => {

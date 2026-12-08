@@ -92,45 +92,31 @@ const Inquiry = () => {
       setTimeout(() => {
         controller.abort();
         reject(new Error('TIMEOUT'));
-      }, 5000)
+      }, 8000)
     );
 
     try {
-      // Try our Vercel serverless endpoint first
-      const apiRes = await Promise.race([
-        fetch('/api/send-inquiry', {
+      const res = await Promise.race([
+        fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: '53f35d94-e98d-4e28-8a3d-7abb0ff9cef2',
+            subject: `New Portfolio Inquiry from ${formData.fullName || 'Client'}`,
+            from_name: 'Piyush Rawat Portfolio',
+            replyto: formData.email,
+            ...payload,
+          }),
           signal: controller.signal,
         }),
         hardTimeout,
       ]);
 
-      if (apiRes.ok) {
-        navigate('/thank-you');
-        return;
-      }
-
-      // Fallback to FormSubmit if serverless key isn't configured yet
-      const body = new FormData();
-      Object.entries(payload).forEach(([k, v]) => body.append(k, v));
-      body.append('_subject', `New Portfolio Inquiry from ${formData.fullName || 'Client'}`);
-      body.append('_replyto', formData.email);
-      body.append('_template', 'table');
-
-      const fsRes = await Promise.race([
-        fetch('https://formsubmit.co/ajax/piyushrawat813@gmail.com', {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body,
-          signal: controller.signal,
-        }),
-        hardTimeout,
-      ]);
-
-      const data = await Promise.race([fsRes.json().catch(() => ({})), hardTimeout]);
-      if (!fsRes.ok || data.success === 'false' || data.success === false) {
+      const data = await Promise.race([res.json().catch(() => ({})), hardTimeout]);
+      if (!res.ok || !data.success) {
         throw new Error(data.message || 'Failed to send inquiry.');
       }
 

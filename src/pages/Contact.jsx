@@ -43,7 +43,6 @@ const Contact = () => {
                             <div>
                                 <p style={{ opacity: 0.5, textTransform: 'uppercase', fontSize: '0.8rem', letterSpacing: '2px', marginBottom: '10px' }}>Socials</p>
                                 <div style={{ display: 'flex', gap: '20px', fontSize: '1.1rem' }}>
-                                    <a href="#" style={{ color: 'var(--accent-purple)', textDecoration: 'none' }}>LinkedIn</a>
                                     <a href="#" style={{ color: 'var(--accent-purple)', textDecoration: 'none' }}>Instagram</a>
                                     <a href="#" style={{ color: 'var(--accent-purple)', textDecoration: 'none' }}>X (Twitter)</a>
                                 </div>

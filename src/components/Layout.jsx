@@ -198,7 +198,6 @@ const Layout = ({ children, isMobile, mouseX, mouseY }) => {
           >
             <div style={{ display: 'flex', gap: '30px' }}>
               <a href="https://www.instagram.com/ig_rouf/" target="_blank" rel="noopener noreferrer" className="social-mini">Instagram</a>
-              <a href="https://www.linkedin.com/in/piyushrawat/" target="_blank" rel="noopener noreferrer" className="social-mini">LinkedIn</a>
               <a href="https://www.youtube.com/channel/UCE-NP3ZWAo2O1NyDoL039rA" target="_blank" rel="noopener noreferrer" className="social-mini">YouTube</a>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>

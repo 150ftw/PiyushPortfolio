@@ -64,58 +64,82 @@ const Inquiry = () => {
     setIsSubmitting(true);
     setSubmitError('');
 
-    const body = new FormData();
-    body.append('name', formData.fullName);
-    body.append('email', formData.email);
-    body.append('_subject', `New Portfolio Inquiry from ${formData.fullName || 'Client'}`);
-    body.append('_replyto', formData.email);
-    body.append('_template', 'table');
-    body.append('Phone / WhatsApp', formData.phone || 'Not provided');
-    body.append('Channel / Brand', formData.company || 'Not provided');
-    body.append('Video Type', formData.videoType || estFormat);
-    body.append('Estimated Turnaround', turnaroundLabel);
-    body.append('Selected Add-ons', estAddons.length ? estAddons.join(', ') : 'None');
-    body.append('Project Brief', formData.projectBrief || 'Not provided');
-    body.append('Goals', formData.goal.length ? formData.goal.join(', ') : 'Not specified');
-    body.append('Target Audience', formData.targetAudience || 'Not specified');
-    body.append('Editing Style', formData.style || 'Not specified');
-    body.append('References', formData.references || 'None');
-    body.append('Number of Videos', formData.numVideos || 'Not specified');
-    body.append('Duration', formData.duration || 'Not specified');
-    body.append('Raw Footage Ready', formData.rawFootage);
-    body.append('Budget Range', formData.budget || 'Not specified');
-    body.append('Deadline', formData.deadline || 'Not specified');
-    body.append('Urgent Rush', formData.isUrgent);
-    body.append('Collaboration Type', formData.longTerm);
-    body.append('Project Assets Link', formData.fileLink || 'None');
+    const payload = {
+      name: formData.fullName,
+      email: formData.email,
+      'Phone / WhatsApp': formData.phone || 'Not provided',
+      'Channel / Brand': formData.company || 'Not provided',
+      'Video Type': formData.videoType || estFormat,
+      'Estimated Turnaround': turnaroundLabel,
+      'Selected Add-ons': estAddons.length ? estAddons.join(', ') : 'None',
+      'Project Brief': formData.projectBrief || 'Not provided',
+      'Goals': formData.goal.length ? formData.goal.join(', ') : 'Not specified',
+      'Target Audience': formData.targetAudience || 'Not specified',
+      'Editing Style': formData.style || 'Not specified',
+      'References': formData.references || 'None',
+      'Number of Videos': formData.numVideos || 'Not specified',
+      'Duration': formData.duration || 'Not specified',
+      'Raw Footage Ready': formData.rawFootage,
+      'Budget Range': formData.budget || 'Not specified',
+      'Deadline': formData.deadline || 'Not specified',
+      'Urgent Rush': formData.isUrgent,
+      'Collaboration Type': formData.longTerm,
+      'Project Assets Link': formData.fileLink || 'None',
+    };
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    const hardTimeout = new Promise((_, reject) =>
+      setTimeout(() => {
+        controller.abort();
+        reject(new Error('TIMEOUT'));
+      }, 5000)
+    );
 
     try {
-      const res = await fetch('https://formsubmit.co/ajax/piyushrawat813@gmail.com', {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-        },
-        body,
-        signal: controller.signal,
-      });
+      // Try our Vercel serverless endpoint first
+      const apiRes = await Promise.race([
+        fetch('/api/send-inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        }),
+        hardTimeout,
+      ]);
 
-      clearTimeout(timeoutId);
+      if (apiRes.ok) {
+        navigate('/thank-you');
+        return;
+      }
 
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === 'false' || data.success === false) {
+      // Fallback to FormSubmit if serverless key isn't configured yet
+      const body = new FormData();
+      Object.entries(payload).forEach(([k, v]) => body.append(k, v));
+      body.append('_subject', `New Portfolio Inquiry from ${formData.fullName || 'Client'}`);
+      body.append('_replyto', formData.email);
+      body.append('_template', 'table');
+
+      const fsRes = await Promise.race([
+        fetch('https://formsubmit.co/ajax/piyushrawat813@gmail.com', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body,
+          signal: controller.signal,
+        }),
+        hardTimeout,
+      ]);
+
+      const data = await Promise.race([fsRes.json().catch(() => ({})), hardTimeout]);
+      if (!fsRes.ok || data.success === 'false' || data.success === false) {
         throw new Error(data.message || 'Failed to send inquiry.');
       }
 
       navigate('/thank-you');
     } catch (err) {
-      clearTimeout(timeoutId);
       setSubmitError(
-        err?.name === 'AbortError'
-          ? 'Request timed out. Please send directly via Email or WhatsApp below:'
-          : 'Could not send automatically right now. Please send directly via Email or WhatsApp below:'
+        err?.message === 'TIMEOUT' || err?.name === 'AbortError'
+          ? 'Email server timed out. Please send directly via Email App or WhatsApp below:'
+          : 'Could not send automatically right now. Please send directly via Email App or WhatsApp below:'
       );
     } finally {
       setIsSubmitting(false);

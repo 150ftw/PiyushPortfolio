@@ -64,25 +64,36 @@ ul {
 
 @media (max-width: 768px) {
   .container {
-    padding: 0 24px;
+    padding: 0 20px;
   }
   nav {
-    padding: 20px 25px;
+    padding: 18px 20px;
+  }
+  .nav-name {
+    font-size: 1.35rem;
+    letter-spacing: 1px;
   }
   
+  .hero {
+    padding-top: 110px;
+    padding-bottom: 60px;
+  }
+
   .hero-title {
-    line-height: 0.9;
-    margin-bottom: 30px;
+    line-height: 0.92;
+    margin-bottom: 24px;
   }
 
   .projects-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
   }
   
   .hero-stats {
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 16px;
+    margin-top: 36px;
   }
 }
 

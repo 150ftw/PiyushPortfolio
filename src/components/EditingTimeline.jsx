@@ -109,13 +109,16 @@ const EditingTimeline = () => {
       {/* Tracks */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {tracks.map((track) => (
-          <div key={track.label} style={{ display: 'grid', gridTemplateColumns: 'minmax(110px, 160px) 1fr', gap: '12px', alignItems: 'center' }}>
+          <div key={track.label} style={{ display: 'grid', gridTemplateColumns: 'minmax(74px, 145px) 1fr', gap: '10px', alignItems: 'center' }}>
             <span
               style={{
                 fontFamily: 'monospace',
-                fontSize: '0.72rem',
+                fontSize: 'clamp(0.62rem, 1.8vw, 0.72rem)',
                 color: 'rgba(255, 255, 255, 0.55)',
-                letterSpacing: '0.04em',
+                letterSpacing: '0.03em',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
               }}
             >
               {track.label}

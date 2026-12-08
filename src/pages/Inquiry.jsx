@@ -158,7 +158,7 @@ const Inquiry = () => {
   };
 
   return (
-    <div className="inquiry-page" style={{ minHeight: '100vh', background: '#000', paddingTop: '150px', paddingBottom: '100px' }}>
+    <div className="inquiry-page" style={{ minHeight: '100vh', background: '#000', paddingTop: 'clamp(115px, 18vw, 150px)', paddingBottom: '100px' }}>
       <div className="container" style={{ maxWidth: '800px' }}>
 
         {/* Interactive Turnaround & Scope Estimator */}
@@ -284,7 +284,7 @@ const Inquiry = () => {
           className="senior-glass"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          style={{ padding: '60px', borderRadius: '32px' }}
+          style={{ padding: 'clamp(22px, 5vw, 60px)', borderRadius: '28px' }}
         >
           <form onSubmit={handleSubmit}>
             <AnimatePresence mode="wait">
@@ -307,7 +307,7 @@ const Inquiry = () => {
                     <label className="form-label">Email Address (required)</label>
                     <input type="email" name="email" value={formData.email} onChange={handleInputChange} className="form-input" placeholder="john@example.com" required />
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                  <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                     <div className="form-group">
                       <label className="form-label">Phone / WhatsApp (Optional)</label>
                       <input type="text" name="phone" value={formData.phone} onChange={handleInputChange} className="form-input" placeholder="+91" />
@@ -396,7 +396,7 @@ const Inquiry = () => {
                   transition={{ duration: 0.4 }}
                 >
                   <h2 style={{ fontSize: '2rem', marginBottom: '40px', fontFamily: 'Outfit' }}>Budget & Timeline.</h2>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                  <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                     <div className="form-group">
                       <label className="form-label">Budget range</label>
                       <select name="budget" value={formData.budget} onChange={handleInputChange} className="form-select" required>

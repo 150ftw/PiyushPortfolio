@@ -338,16 +338,72 @@ const Home = ({ isMobile }) => {
             {projects.map((proj, i) => (
               <motion.div
                 key={proj.youtubeId}
-                onClick={() => setActiveVideo(proj)}
+                onClick={() => {
+                  playClick();
+                  setActiveVideo(proj);
+                }}
                 className="project-card"
-                style={{ display: 'block', marginBottom: '40px', cursor: 'pointer' }}
-                whileHover={{ scale: 1.02 }}
+                style={{
+                  display: 'block',
+                  marginBottom: '28px',
+                  cursor: 'pointer',
+                  padding: '12px',
+                  borderRadius: '22px',
+                  background: 'rgba(12, 12, 16, 0.85)',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                }}
+                whileTap={{ scale: 0.98 }}
               >
-                <div className="project-img-wrapper" style={{ height: '240px', borderRadius: '16px', overflow: 'hidden' }}>
-                  <img src={proj.img} alt={proj.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <div className="project-img-wrapper" style={{ aspectRatio: '16 / 9', borderRadius: '14px', overflow: 'hidden', position: 'relative' }}>
+                  <img src={proj.img} alt={proj.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  {proj.badge && (
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: '10px',
+                        right: '10px',
+                        padding: '4px 10px',
+                        borderRadius: '999px',
+                        background: 'rgba(168, 85, 247, 0.9)',
+                        color: '#fff',
+                        fontFamily: 'Outfit, sans-serif',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.05em',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      {proj.badge}
+                    </span>
+                  )}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      background: 'rgba(0, 0, 0, 0.25)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: '48px',
+                        height: '48px',
+                        borderRadius: '50%',
+                        background: 'rgba(168, 85, 247, 0.9)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxShadow: '0 0 22px rgba(168, 85, 247, 0.6)',
+                      }}
+                    >
+                      <Play size={18} fill="#fff" color="#fff" />
+                    </div>
+                  </div>
                 </div>
-                <div className="project-info" style={{ marginTop: '16px' }}>
-                  <h3 className="project-title" style={{ fontSize: '1.4rem' }}>{proj.title}</h3>
+                <div className="project-info" style={{ marginTop: '14px', padding: '0 4px' }}>
+                  <h3 className="project-title" style={{ fontSize: '1.25rem' }}>{proj.title}</h3>
                   <div className="project-tags">{proj.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}</div>
                 </div>
               </motion.div>
@@ -506,7 +562,7 @@ const Home = ({ isMobile }) => {
                 viewport={{ once: true, margin: "-100px" }}
                 variants={fadeInUp}
                 style={{
-                  padding: '50px',
+                  padding: isMobile ? '28px 22px' : '50px',
                   borderRadius: '32px',
                   display: 'flex',
                   flexDirection: 'column',

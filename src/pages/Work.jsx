@@ -294,7 +294,7 @@ const Work = () => {
 
             <section className="section-padding">
                 <div className="container">
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '40px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '28px' }}>
                         {filteredProjects.map((proj, i) => (
                             <ProjectCard key={proj.youtubeId} proj={proj} index={i} onSelect={setSelectedProject} />
                         ))}

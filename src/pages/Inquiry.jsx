@@ -64,49 +64,59 @@ const Inquiry = () => {
     setIsSubmitting(true);
     setSubmitError('');
 
-    const payload = {
-      _subject: `New Portfolio Inquiry from ${formData.fullName || 'Client'}`,
-      _replyto: formData.email,
-      _template: 'table',
-      'Full Name': formData.fullName,
-      'Client Email': formData.email,
-      'Phone / WhatsApp': formData.phone || 'Not provided',
-      'Channel / Brand': formData.company || 'Not provided',
-      'Video Type': formData.videoType || estFormat,
-      'Estimated Turnaround': turnaroundLabel,
-      'Selected Add-ons': estAddons.length ? estAddons.join(', ') : 'None',
-      'Project Brief': formData.projectBrief || 'Not provided',
-      'Goals': formData.goal.length ? formData.goal.join(', ') : 'Not specified',
-      'Target Audience': formData.targetAudience || 'Not specified',
-      'Editing Style': formData.style || 'Not specified',
-      'References': formData.references || 'None',
-      'Number of Videos': formData.numVideos || 'Not specified',
-      'Duration': formData.duration || 'Not specified',
-      'Raw Footage Ready': formData.rawFootage,
-      'Budget Range': formData.budget || 'Not specified',
-      'Deadline': formData.deadline || 'Not specified',
-      'Urgent Rush': formData.isUrgent,
-      'Collaboration Type': formData.longTerm,
-      'Project Assets Link': formData.fileLink || 'None',
-    };
+    const body = new FormData();
+    body.append('name', formData.fullName);
+    body.append('email', formData.email);
+    body.append('_subject', `New Portfolio Inquiry from ${formData.fullName || 'Client'}`);
+    body.append('_replyto', formData.email);
+    body.append('_template', 'table');
+    body.append('Phone / WhatsApp', formData.phone || 'Not provided');
+    body.append('Channel / Brand', formData.company || 'Not provided');
+    body.append('Video Type', formData.videoType || estFormat);
+    body.append('Estimated Turnaround', turnaroundLabel);
+    body.append('Selected Add-ons', estAddons.length ? estAddons.join(', ') : 'None');
+    body.append('Project Brief', formData.projectBrief || 'Not provided');
+    body.append('Goals', formData.goal.length ? formData.goal.join(', ') : 'Not specified');
+    body.append('Target Audience', formData.targetAudience || 'Not specified');
+    body.append('Editing Style', formData.style || 'Not specified');
+    body.append('References', formData.references || 'None');
+    body.append('Number of Videos', formData.numVideos || 'Not specified');
+    body.append('Duration', formData.duration || 'Not specified');
+    body.append('Raw Footage Ready', formData.rawFootage);
+    body.append('Budget Range', formData.budget || 'Not specified');
+    body.append('Deadline', formData.deadline || 'Not specified');
+    body.append('Urgent Rush', formData.isUrgent);
+    body.append('Collaboration Type', formData.longTerm);
+    body.append('Project Assets Link', formData.fileLink || 'None');
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
       const res = await fetch('https://formsubmit.co/ajax/piyushrawat813@gmail.com', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(payload),
+        body,
+        signal: controller.signal,
       });
 
-      if (!res.ok) {
-        throw new Error('Failed to send inquiry.');
+      clearTimeout(timeoutId);
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Failed to send inquiry.');
       }
 
       navigate('/thank-you');
     } catch (err) {
-      setSubmitError('Could not send automatically right now. Please email piyushrawat813@gmail.com directly.');
+      clearTimeout(timeoutId);
+      setSubmitError(
+        err?.name === 'AbortError'
+          ? 'Request timed out. Please send directly via Email or WhatsApp below:'
+          : 'Could not send automatically right now. Please send directly via Email or WhatsApp below:'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -410,11 +420,24 @@ const Inquiry = () => {
             </AnimatePresence>
 
             {submitError && (
-              <div style={{ marginTop: '20px', padding: '14px 18px', borderRadius: '12px', background: 'rgba(239, 68, 68, 0.14)', border: '1px solid rgba(239, 68, 68, 0.4)', color: '#fca5a5', fontSize: '0.9rem' }}>
-                {submitError}{' '}
-                <a href="mailto:piyushrawat813@gmail.com" style={{ color: '#fff', textDecoration: 'underline' }}>
-                  piyushrawat813@gmail.com
-                </a>
+              <div style={{ marginTop: '20px', padding: '16px 18px', borderRadius: '14px', background: 'rgba(239, 68, 68, 0.14)', border: '1px solid rgba(239, 68, 68, 0.4)', color: '#fca5a5', fontSize: '0.9rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <span>{submitError}</span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                  <a
+                    href={`mailto:piyushrawat813@gmail.com?subject=${encodeURIComponent(`Portfolio Inquiry from ${formData.fullName || 'Client'}`)}&body=${encodeURIComponent(`Name: ${formData.fullName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nVideo Type: ${formData.videoType || estFormat}\nBudget: ${formData.budget}\nDeadline: ${formData.deadline}\nBrief: ${formData.projectBrief}\nAssets: ${formData.fileLink}`)}`}
+                    style={{ padding: '8px 14px', borderRadius: '999px', background: '#a855f7', color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '0.82rem' }}
+                  >
+                    Send via Email App
+                  </a>
+                  <a
+                    href={`https://wa.me/918700040423?text=${encodeURIComponent(`Hi Piyush, I just filled out your inquiry form!\nName: ${formData.fullName}\nType: ${formData.videoType || estFormat}\nBudget: ${formData.budget}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ padding: '8px 14px', borderRadius: '999px', background: '#22c55e', color: '#000', textDecoration: 'none', fontWeight: 700, fontSize: '0.82rem' }}
+                  >
+                    Send via WhatsApp
+                  </a>
+                </div>
               </div>
             )}
 
